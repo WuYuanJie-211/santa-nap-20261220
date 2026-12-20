@@ -187,12 +187,14 @@ def render():
     rrect(140,568,192,616,6,hx("#1F8A70")); outline_poly([(140,568),(192,568),(192,616),(140,616)],5,ESP)
     thick_line((166,568),(166,616),10,cream)
 
-    # sleigh trace (exactly one), drawn now so antlers/hat/head pass in front of it:
-    # cream ring on the backrest side -> sagging leather -> collar top (covered later by collar strap)
-    trace=[(238,578),(272,624),(300,636),(340,632),(390,620),(430,596),(472,566)]
+    # sleigh trace (exactly one), drawn now so antlers/hat/head pass in front of the long span:
+    # ring on the sleigh's right edge (234,644) -> visible sagging segment through the
+    # sleigh/head gap (below the bubbles, left of the ear) -> hidden span behind
+    # antler/hat/head -> collar top (covered later by collar strap)
+    trace=[(234,644),(250,652),(262,642),(284,628),(300,612),(340,614),(390,604),(430,588),(472,566)]
     polyline(trace,24,ESP); polyline(trace,16,hx("#6B3A24"))
     polyline([(x,y-6) for x,y in trace],4,hx("#C08A5A"))
-    fill_circle(238,578,11,cream); circle_outline(238,578,11,4,ESP)
+    fill_circle(234,644,10,cream); circle_outline(234,644,10,4,ESP)
 
     # ---- SANTA right (leaning in, reacting to the nap) ----
     coat=hx("#8E1F2A"); skin=hx("#E8B08C")
@@ -296,11 +298,10 @@ def render():
     fill_circle(272,714,40,hx("#FF6B57"),64)
     fill_circle(272,714,30,hx("#EF443F")); circle_outline(272,714,30,6,ESP)
     fill_circle(262,704,8,hx("#FFD5C4"))
-    # heavy closed eye: shallow hill eyelid (320,672)-(388,672) apex (354,656), 14px stroke,
-    # three ~20px lashes radiating down to a short lower-lid line
-    polyline(arc_pts(354,672,34,16,math.pi,2*math.pi,24),14,ESP)
-    thick_line((332,663),(324,683),7,ESP); thick_line((354,656),(354,677),7,ESP); thick_line((376,663),(384,683),7,ESP)
-    polyline(arc_pts(354,676,15,8,0,math.pi,12),6,ESP)
+    # heavy closed eye: downward U lid arc (322,656)-(386,656) bottom (354,676), 12px stroke,
+    # three short lashes on the outer (left) edge only, angled down-left
+    polyline(arc_pts(354,656,32,20,0,math.pi,24),12,ESP)
+    thick_line((324,660),(313,670),6,ESP); thick_line((332,669),(322,680),6,ESP); thick_line((343,674),(335,686),6,ESP)
     # relaxed brow
     thick_line((320,636),(386,634),8,shadow)
     # slack mouth + blush
