@@ -171,7 +171,7 @@ def render():
     # two struts body underside -> runner
     thick_line((88,688),(88,744),20,ESP); thick_line((204,688),(204,744),20,ESP)
     # body with raised backrest sweeping (212,500) down to (246,682)
-    body=[(60,612),(70,672),(92,692),(205,692),(232,668),(246,682),(240,600),(228,540),(212,500),(196,512),(192,612)]
+    body=[(60,612),(70,672),(92,692),(205,692),(232,668),(240,600),(228,540),(212,500),(196,512),(192,612)]
     fill_poly(body,red); outline_poly(body,8,ESP)
     fill_poly([(92,692),(205,692),(232,668),(240,600),(228,560),(222,660),(200,676),(100,676)],hx("#8E1F2A"),120)
     # prow curl r30 (filled, reads as sleigh prow)
@@ -187,7 +187,12 @@ def render():
     rrect(140,568,192,616,6,hx("#1F8A70")); outline_poly([(140,568),(192,568),(192,616),(140,616)],5,ESP)
     thick_line((166,568),(166,616),10,cream)
 
-    # (sleigh trace is drawn with the harness, over the hat edge, so it stays visible)
+    # sleigh trace (exactly one), drawn now so antlers/hat/head pass in front of it:
+    # cream ring on the backrest side -> sagging leather -> collar top (covered later by collar strap)
+    trace=[(238,578),(272,624),(300,636),(340,632),(390,620),(430,596),(472,566)]
+    polyline(trace,24,ESP); polyline(trace,16,hx("#6B3A24"))
+    polyline([(x,y-6) for x,y in trace],4,hx("#C08A5A"))
+    fill_circle(238,578,11,cream); circle_outline(238,578,11,4,ESP)
 
     # ---- SANTA right (leaning in, reacting to the nap) ----
     coat=hx("#8E1F2A"); skin=hx("#E8B08C")
@@ -222,10 +227,9 @@ def render():
     # one visible eye dot + one thick brow angled down toward the nose
     fill_circle(858,448,5,ESP)
     thick_line((842,432),(870,444),11,cream)
-    fill_ellipse(848,466,8,11,hx("#D98A6A"),255,0.3)
-    # mustache on the skin flanking a small open dark mouth (facing the reindeer)
-    thick_line((842,482),(856,490),10,cream); thick_line((878,490),(864,492),10,cream)
-    fill_ellipse(860,496,7,9,ESP)
+    fill_ellipse(851,463,6,8,hx("#D98A6A"),255,0.3)
+    # clean dark oval mouth fully inside the beard wedge (mustache jumble removed)
+    fill_ellipse(862,513,7,9,ESP)
     # hat (moon stays behind head/hat), flopped tip + pom
     fill_poly([(844,424),(872,376),(904,382),(928,402),(912,426)],red); outline_poly([(844,424),(872,376),(904,382),(928,402),(912,426)],6,ESP)
     rrect(840,416,918,436,8,cream); outline_poly([(840,416),(918,416),(918,436),(840,436)],5,ESP)
@@ -235,7 +239,7 @@ def render():
     base=hx("#B96A3C"); shadow=hx("#8B4528"); hilite=hx("#DB8B56"); cream2=hx("#F6DDB8")
     # far legs: front far hoof (446,858); far hind splayed back via hock (790,780) to hoof (836,862)
     polyline([(440,788),(446,850)],44,shadow)
-    polyline([(726,788),(790,780),(830,852)],44,shadow)
+    polyline([(688,772),(790,780),(830,852)],44,shadow)
     # tail
     fill_ellipse(752,704,26,20,cream2); ellipse_outline(752,704,26,20,5,ESP)
     # body shortened to x360-748, with shoulder hump (500,660) rx100 ry105 merged in
@@ -292,38 +296,36 @@ def render():
     fill_circle(272,714,40,hx("#FF6B57"),64)
     fill_circle(272,714,30,hx("#EF443F")); circle_outline(272,714,30,6,ESP)
     fill_circle(262,704,8,hx("#FFD5C4"))
-    # closed eye: hill eyelid (320,672)-(388,672) apex (354,648), 14px stroke, 3 lashes down
-    polyline(arc_pts(354,672,34,24,math.pi,2*math.pi,24),14,ESP)
-    thick_line((334,660),(328,676),6,ESP); thick_line((356,649),(356,666),6,ESP); thick_line((376,658),(382,674),6,ESP)
+    # heavy closed eye: shallow hill eyelid (320,672)-(388,672) apex (354,656), 14px stroke,
+    # three ~20px lashes radiating down to a short lower-lid line
+    polyline(arc_pts(354,672,34,16,math.pi,2*math.pi,24),14,ESP)
+    thick_line((332,663),(324,683),7,ESP); thick_line((354,656),(354,677),7,ESP); thick_line((376,663),(384,683),7,ESP)
+    polyline(arc_pts(354,676,15,8,0,math.pi,12),6,ESP)
     # relaxed brow
     thick_line((320,636),(386,634),8,shadow)
     # slack mouth + blush
     arc(318,742,12,6,math.pi*0.1,math.pi*0.9,5,ESP)
     fill_ellipse(392,714,14,8,hx("#E89B7A"),120)
 
-    # bow at lid right-front corner, knot (424,770) shifted left so the buckle tail clears it
-    fill_ellipse(440,736,19,27,coral,255,-0.35); ellipse_outline(440,736,19,27,6,ESP,255,-0.35)
-    fill_ellipse(452,792,23,10,coral,255,0.14); ellipse_outline(452,792,23,10,6,ESP,255,0.14)
-    polyline([(432,762),(448,734),(462,716)],17,coral)
-    polyline([(432,780),(442,808),(450,832)],17,coral)
-    polyline([(432,762),(448,734),(462,716)],5,hx("#FF8A7A"))
-    fill_circle(424,770,12,coral); circle_outline(424,770,12,5,ESP)
-    fill_circle(420,766,4,hx("#FF8A7A"))
+    # bow at lid right-front corner, knot (436,776): shifted right/down so loops clear the cheek bulge
+    fill_ellipse(452,742,19,27,coral,255,-0.35); ellipse_outline(452,742,19,27,6,ESP,255,-0.35)
+    fill_ellipse(464,798,23,10,coral,255,0.14); ellipse_outline(464,798,23,10,6,ESP,255,0.14)
+    polyline([(444,768),(460,740),(474,722)],17,coral)
+    polyline([(444,786),(454,814),(462,838)],17,coral)
+    polyline([(444,768),(460,740),(474,722)],5,hx("#FF8A7A"))
+    fill_circle(436,776,12,coral); circle_outline(436,776,12,5,ESP)
+    fill_circle(432,772,4,hx("#FF8A7A"))
 
-    # santa hat on reindeer (crooked, eye uncovered); pom (452,582) r22, clear of buckle
-    hatcone=[(312,630),(428,644),(452,582),(420,560),(352,572),(322,600)]
+    # santa hat on reindeer (crooked, eye uncovered); pom (408,540) r22, >=14px clear of collar strap top
+    hatcone=[(312,630),(428,644),(436,580),(420,554),(356,566),(322,600)]
     fill_poly(hatcone,hx("#D93632")); outline_poly(hatcone,6,ESP)
     thick_line((316,628),(430,642),22,cream)
     polyline([(316,618),(430,632)],5,ESP); polyline([(316,638),(430,652)],5,ESP)
-    fill_circle(452,582,22,cream); circle_outline(452,582,22,8,ESP)
+    fill_circle(408,540,22,cream); circle_outline(408,540,22,8,ESP)
 
     # ---- HARNESS (half on: collar buckled, girth loose with open hook) ----
     goldh=hx("#F6BE45"); champ=hx("#F4E6C8")
-    # sleigh trace (exactly one): sleigh backrest top -> collar top, sagging over the hat edge
-    trace=[(242,556),(305,592),(395,588),(472,566)]
-    polyline(trace,24,ESP); polyline(trace,16,hx("#6B3A24"))
-    polyline([(x,y-6) for x,y in trace],4,hx("#C08A5A"))
-    fill_circle(242,556,10,cream); circle_outline(242,556,10,4,ESP)
+    # (sleigh trace drawn earlier, behind antlers/hat/head; collar strap covers its collar end)
     def strap(pts):
         polyline(pts,38,ESP); polyline(pts,30,goldh)
         polyline([(x+9,y-4) for x,y in pts],5,hx("#FFE39A"))
@@ -338,28 +340,34 @@ def render():
     collar=[(466,568),(548,570),(540,618),(528,660),(512,706),(492,748)]
     strap(collar)
     fill_ellipse(500,752,40,14,shadow,140)
-    # buckle at (528,660) rotated 18deg: frame 80x100, opening 48x68, strap crossing it
+    # buckle at (528,660) rotated 18deg: frame 80x100 with 20px bars, opening 40x60, strap crossing it
     brot=0.31
     frame=rot_pts(528,660,80,100,brot)
     fill_poly(frame,champ); outline_poly(frame,8,ESP)
-    outline_poly(rot_pts(528,660,66,86,brot),4,hx("#FFF6E0"))
-    opening=rot_pts(528,660,48,68,brot)
+    outline_poly(rot_pts(528,660,60,80,brot),4,hx("#FFF6E0"))
+    opening=rot_pts(528,660,40,60,brot)
     fill_poly(opening,hx("#C9862A"))
-    fill_poly(rot_pts(528,660,30,68,brot),goldh)
+    fill_poly(rot_pts(528,660,30,60,brot),goldh)
     polyline([(x-10,y+3) for x,y in [(540,618),(528,660),(512,706)]],6,hx("#C9862A"))
     outline_poly(opening,5,ESP)
     # prong: from top bar through opening into notch on bottom bar
     cr=math.cos(brot); sr=math.sin(brot)
     def bp(dx,dy): return (528+dx*cr-dy*sr, 660+dx*sr+dy*cr)
-    thick_line(bp(0,-42),bp(0,40),16,ESP); thick_line(bp(0,-42),bp(0,40),12,hx("#FFE39A"))
+    thick_line(bp(0,-42),bp(0,40),24,ESP); thick_line(bp(0,-42),bp(0,40),12,hx("#FFE39A"))
     fill_poly(rot_pts(bp(0,40)[0],bp(0,40)[1],14,10,brot),ESP)
     # keeper + strap tail with rounded tip and four punched holes
     keep=rot_pts(bp(0,62)[0],bp(0,62)[1],46,18,brot)
     fill_poly(keep,goldh); outline_poly(keep,5,ESP)
-    tail=[bp(0,50),bp(0,96),bp(0,116)]
+    tail=[bp(0,50),bp(0,96),bp(0,116),(498,798),(494,824)]
     polyline(tail,36,ESP); polyline(tail,28,goldh)
     for dy in (78,90,102,112):
         px,py=bp(0,dy); fill_circle(px,py,4,ESP)
+    # tail tip tucks behind the front leg + belly shadow (bow occupies the gift corner)
+    polyline([(488,816),(496,856)],44,base)
+    fill_ellipse(500,864,31,20,ESP)
+    fill_poly([(496,884),(504,884),(500,870)],hx("#DCE8FA"))
+    arc(500,864,24,13,math.pi*1.15,math.pi*1.7,6,hx("#8A6A55"))
+    fill_ellipse(500,822,24,11,shadow,100)
     # open C-hook at loose end: 240deg arc, outer r42, 16px band, gap facing lower-left
     hook=arc_pts(612,886,34,34,math.radians(195),math.radians(195+240),40)
     polyline(hook,24,ESP); polyline(hook,16,champ)
@@ -367,18 +375,17 @@ def render():
     thick_line((hx0,hy0),(hx0-30,hy0-26),20,ESP); thick_line((hx0,hy0),(hx0-30,hy0-26),12,champ)
     fill_ellipse(612,928,20,8,hx("#F7F2E8"))
 
-    # sleep bubble chain (no connecting line): nose -> open sky above sleigh
+    # sleep bubbles (no connecting line): three, nostril-anchored, clear of the sleigh backrest
     def bubble(cx,cy,r):
         fill_circle(cx,cy,r,hx("#9BD9F2")); fill_circle(cx,cy-r*0.25,r*0.8,hx("#DFF6FF"),120)
         circle_outline(cx,cy,r,8,NAVY)
         arc(cx-r*0.2,cy-r*0.15,r*0.55,r*0.55,math.pi*0.9,math.pi*1.6,6,hx("#FFFFFF"))
-    bubble(296,684,9); bubble(266,654,12); bubble(234,618,17); bubble(202,580,24)
-    bubble(150,516,52)
+    bubble(292,698,8); bubble(274,662,16); bubble(276,592,32)
 
     # foreground drift + 6 snowflakes outside the story zone
     fill_poly([(0,975),(250,955),(520,972),(800,958),(1024,975),(1024,1024),(0,1024)],hx("#F7F2E8"))
     fl=hx("#F8F1E3")
-    for (x,y,r) in [(150,220,6),(520,200,5),(700,420,6),(960,180,5),(760,920,6),(200,880,5)]:
+    for (x,y,r) in [(150,220,6),(520,200,5),(700,420,6),(960,180,5),(760,920,6)]:
         fill_circle(x,y,r,fl,200)
 
 def downscale():
